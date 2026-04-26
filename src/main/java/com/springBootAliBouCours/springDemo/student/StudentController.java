@@ -9,11 +9,17 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/students")
 public class StudentController {
+
+    //CREATING THE OBJECT(studentService) FROM THE CLASS(StudentService)
+    private final StudentService studentService;
+
+    //CONSTRUCTOR FOR THE StudentController CLASS
+    StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
     @GetMapping
-    public List<String> getStudents(){
-        return List.of(
-                "ayoub",
-                "Almobaraki"
-        );
+    public List<Student> getStudents() {
+        return studentService.getAllStudents();
     }
 }
